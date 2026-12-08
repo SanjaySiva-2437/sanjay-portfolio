@@ -1,1 +1,46 @@
 @import "tailwindcss";
+
+@theme {
+  /* Colours */
+  --color-void: #05060f;
+  --color-panel: #0d1024;
+  --color-line: #1f2448;
+  --color-neon-pink: #ff2a6d;
+  --color-neon-cyan: #05d9e8;
+  --color-neon-yellow: #f9f002;
+  --color-ink: #e6e9ff;
+  --color-muted: #8a90b8;
+
+  /* Fonts */
+  --font-display: "Orbitron", sans-serif;
+  --font-hud: "Rajdhani", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-void text-ink font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-neon-pink text-void;
+  }
+}
+
+@utility glow-pink {
+  text-shadow: 0 0 6px #ff2a6d, 0 0 24px rgba(255, 42, 109, 0.6);
+}
+
+@utility glow-cyan {
+  text-shadow: 0 0 6px #05d9e8, 0 0 24px rgba(5, 217, 232, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
