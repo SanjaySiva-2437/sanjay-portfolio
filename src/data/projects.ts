@@ -47,8 +47,8 @@ export const projects: Project[] = [
     status: 'Live',
     links: [
       // TODO: check the repo name and live URL (update both if you renamed it to HandSpan)
-      { label: 'GitHub', href: 'https://github.com/SanjaySiva-2437/isl-translator' },
-      { label: 'Live demo', href: 'https://sanjaysiva-2437.github.io/isl-translator/' },
+      { label: 'GitHub', href: 'https://github.com/SanjaySiva-2437/HandSpan-ISL-Translator' },
+      { label: 'Live demo', href: 'https://sanjaysiva-2437.github.io/HandSpan-ISL-Translator/' },
     ],
   },
   {
