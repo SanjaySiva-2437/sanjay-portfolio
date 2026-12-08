@@ -33,7 +33,7 @@ export const projects: Project[] = [
     status: 'In production',
     featured: true,
     // TODO: check this is your personal DocGen repo URL
-    links: [{ label: 'GitHub', href: 'https://github.com/SanjaySiva-2437/Doc-Gen' }],
+    links: [{ label: 'GitHub', href: 'https://github.com/SanjaySiva-2437/DocGen' }],
   },
   {
     id: 'handspan',
