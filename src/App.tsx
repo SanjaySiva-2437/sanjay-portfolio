@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import Navbar from './components/Navbar'
 import Background from './components/Background'
 import Footer from './components/Footer'
@@ -10,7 +11,7 @@ import Contact from './sections/Contact'
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Background />
       <Navbar />
 
@@ -24,7 +25,7 @@ function App() {
       </main>
 
       <Footer />
-    </>
+    </MotionConfig>
   )
 }
 
