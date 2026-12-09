@@ -1,4 +1,5 @@
 import type { Project } from '../data/projects'
+import TiltCard from './TiltCard'
 
 const statusStyle: Record<Project['status'], string> = {
   'In production': 'text-neon-yellow border-neon-yellow',
@@ -11,10 +12,9 @@ export default function ProjectCard({ project }: { project: Project }) {
   const p = project
 
   return (
-    <article
-      className={`group bg-panel/80 backdrop-blur-sm border border-line rounded-lg p-6 hover:border-neon-cyan transition-colors ${
-        p.featured ? 'md:col-span-2' : ''
-      }`}
+    <TiltCard
+      glow="cyan"
+      className="h-full bg-panel/80 backdrop-blur-sm border border-line rounded-lg p-6 hover:border-neon-cyan transition-colors"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <h3 className="font-display text-xl md:text-2xl font-bold group-hover:text-neon-cyan transition-colors">
@@ -60,6 +60,6 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
       )}
-    </article>
+    </TiltCard>
   )
 }
