@@ -40,14 +40,12 @@
 
 /* ---------- Background ---------- */
 
-/* Soft neon light in two corners */
 .bg-glow {
   background:
     radial-gradient(60% 50% at 85% 10%, rgba(255, 42, 109, 0.18), transparent 70%),
     radial-gradient(50% 40% at 10% 90%, rgba(5, 217, 232, 0.14), transparent 70%);
 }
 
-/* Perspective floor grid that fades out towards the top */
 .bg-grid-wrap {
   perspective: 400px;
   mask-image: linear-gradient(to top, black 20%, transparent 90%);
@@ -72,7 +70,6 @@
   }
 }
 
-/* Faint CRT scanlines over everything */
 .bg-scanlines {
   background: repeating-linear-gradient(
     to bottom,
@@ -81,6 +78,57 @@
     transparent 1px,
     transparent 3px
   );
+}
+
+/* ---------- Glitch text ---------- */
+/* Usage: <h1 className="glitch" data-text="SAME TEXT">SAME TEXT</h1> */
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: none;
+}
+
+.glitch::before {
+  color: var(--color-neon-cyan);
+  clip-path: inset(0 0 100% 0);
+  animation: glitch-a 4s infinite steps(1);
+}
+
+.glitch::after {
+  color: var(--color-neon-yellow);
+  clip-path: inset(100% 0 0 0);
+  animation: glitch-b 4s infinite steps(1);
+}
+
+/* Hovering makes it glitch much more often */
+.glitch:hover::before,
+.glitch:hover::after {
+  animation-duration: 0.8s;
+}
+
+@keyframes glitch-a {
+  0%, 86%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+  88% { clip-path: inset(8% 0 62% 0); transform: translate(-5px, -1px); }
+  90% { clip-path: inset(42% 0 30% 0); transform: translate(5px, 1px); }
+  92% { clip-path: inset(70% 0 8% 0); transform: translate(-3px, 0); }
+  94% { clip-path: inset(20% 0 55% 0); transform: translate(4px, -1px); }
+}
+
+@keyframes glitch-b {
+  0%, 87%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+  89% { clip-path: inset(60% 0 15% 0); transform: translate(5px, 1px); }
+  91% { clip-path: inset(15% 0 70% 0); transform: translate(-5px, 0); }
+  93% { clip-path: inset(80% 0 2% 0); transform: translate(3px, 1px); }
+  95% { clip-path: inset(35% 0 40% 0); transform: translate(-4px, -1px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
