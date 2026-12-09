@@ -2,7 +2,10 @@ import Navbar from './components/Navbar'
 import Section from './components/Section'
 import Background from './components/Background'
 import Hero from './sections/Hero'
+import About from './sections/About'
+import Skills from './sections/Skills'
 import Projects from './sections/Projects'
+import Experience from './sections/Experience'
 
 function App() {
   return (
@@ -12,20 +15,10 @@ function App() {
 
       <main>
         <Hero />
-
-        <Section id="about" tag="whoami" title="Operator Profile">
-          <p className="text-muted">About section placeholder.</p>
-        </Section>
-
-        <Section id="skills" tag="ls ./loadout" title="Loadout">
-          <p className="text-muted">Skills section placeholder.</p>
-        </Section>
-
+        <About />
+        <Skills />
         <Projects />
-
-        <Section id="experience" tag="history" title="Experience Log">
-          <p className="text-muted">Experience timeline placeholder.</p>
-        </Section>
+        <Experience />
 
         <Section id="contact" tag="ping sanjay" title="Uplink">
           <p className="text-muted">Contact section placeholder.</p>
