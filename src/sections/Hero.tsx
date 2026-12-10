@@ -3,8 +3,8 @@ import { motion } from 'motion/react'
 import type { Variants } from 'motion/react'
 import Typewriter from '../components/Typewriter'
 
-// Load the 3D city separately so the rest of the page opens instantly
-const CityScene = lazy(() => import('../three/CityScene'))
+// Load the WebGL scene separately so the rest of the page opens instantly
+const DepthCity = lazy(() => import('../three/DepthCity'))
 
 const roles = ['AI/ML Engineer', 'Backend Developer', 'Local LLM Builder', 'Full-Stack Engineer']
 
@@ -21,21 +21,28 @@ const item: Variants = {
 export default function Hero() {
   return (
     <section id="top" className="relative min-h-screen flex items-center px-6 pt-16 overflow-hidden">
-      {/* 3D city background */}
+      {/* Still image shows instantly while the 3D scene loads */}
+      <div
+        className="absolute inset-0 bg-cover bg-center scale-[1.06]"
+        style={{ backgroundImage: "url('/hero/city.jpg')" }}
+      />
+
+      {/* Depth-parallax video scene */}
       <motion.div
         className="absolute inset-0 pointer-events-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.5, delay: 0.3 }}
+        transition={{ duration: 1.2, delay: 0.3 }}
       >
         <Suspense fallback={null}>
-          <CityScene />
+          <DepthCity />
         </Suspense>
       </motion.div>
 
-      {/* Dark overlays so the text stays readable */}
-      <div className="absolute inset-0 pointer-events-none bg-linear-to-r from-void via-void/70 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-linear-to-t from-void to-transparent" />
+      {/* Overlays so the text stays readable */}
+      <div className="absolute inset-0 pointer-events-none bg-linear-to-r from-void/90 via-void/50 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-48 pointer-events-none bg-linear-to-t from-void to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-32 pointer-events-none bg-linear-to-b from-void/80 to-transparent" />
 
       {/* Content */}
       <div className="relative z-10 max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
@@ -60,7 +67,7 @@ export default function Hero() {
             <Typewriter words={roles} />
           </motion.p>
 
-          <motion.p variants={item} className="text-lg text-ink/80 mt-6 max-w-xl">
+          <motion.p variants={item} className="text-lg text-ink/85 mt-6 max-w-xl">
             I build AI systems that run offline, on real machines, for real users: from fine-tuned
             local LLMs to the apps and backends around them.
           </motion.p>
