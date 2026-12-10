@@ -1,6 +1,10 @@
+import { lazy, Suspense } from 'react'
 import { motion } from 'motion/react'
 import type { Variants } from 'motion/react'
 import Typewriter from '../components/Typewriter'
+
+// Load the 3D city separately so the rest of the page opens instantly
+const CityScene = lazy(() => import('../three/CityScene'))
 
 const roles = ['AI/ML Engineer', 'Backend Developer', 'Local LLM Builder', 'Full-Stack Engineer']
 
@@ -16,8 +20,25 @@ const item: Variants = {
 
 export default function Hero() {
   return (
-    <section id="top" className="min-h-screen flex items-center px-6 pt-16">
-      <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
+    <section id="top" className="relative min-h-screen flex items-center px-6 pt-16 overflow-hidden">
+      {/* 3D city background */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5, delay: 0.3 }}
+      >
+        <Suspense fallback={null}>
+          <CityScene />
+        </Suspense>
+      </motion.div>
+
+      {/* Dark overlays so the text stays readable */}
+      <div className="absolute inset-0 pointer-events-none bg-linear-to-r from-void via-void/70 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-linear-to-t from-void to-transparent" />
+
+      {/* Content */}
+      <div className="relative z-10 max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
         <motion.div variants={container} initial="hidden" animate="show">
           <motion.p variants={item} className="font-mono text-sm text-muted mb-4">
             &gt; operator online <span className="text-neon-yellow">●</span>
@@ -39,7 +60,7 @@ export default function Hero() {
             <Typewriter words={roles} />
           </motion.p>
 
-          <motion.p variants={item} className="text-lg text-muted mt-6 max-w-xl">
+          <motion.p variants={item} className="text-lg text-ink/80 mt-6 max-w-xl">
             I build AI systems that run offline, on real machines, for real users: from fine-tuned
             local LLMs to the apps and backends around them.
           </motion.p>
@@ -53,29 +74,15 @@ export default function Hero() {
             </a>
             <a
               href="#contact"
-              className="font-hud text-lg font-bold border border-neon-cyan text-neon-cyan px-6 py-3 rounded hover:bg-neon-cyan hover:text-void transition-colors"
+              className="font-hud text-lg font-bold border border-neon-cyan text-neon-cyan bg-void/40 backdrop-blur-sm px-6 py-3 rounded hover:bg-neon-cyan hover:text-void transition-colors"
             >
               Contact
             </a>
           </motion.div>
         </motion.div>
 
-        {/* HUD frame placeholder for the 3D scene (Phase 5) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative aspect-square"
-        >
-          <span className="absolute top-0 left-0 w-10 h-10 border-t-2 border-l-2 border-neon-cyan" />
-          <span className="absolute top-0 right-0 w-10 h-10 border-t-2 border-r-2 border-neon-cyan" />
-          <span className="absolute bottom-0 left-0 w-10 h-10 border-b-2 border-l-2 border-neon-pink" />
-          <span className="absolute bottom-0 right-0 w-10 h-10 border-b-2 border-r-2 border-neon-pink" />
-          <div className="absolute inset-6 border border-line rounded flex flex-col items-center justify-center gap-3 bg-panel/40">
-            <p className="font-mono text-xs text-neon-cyan animate-pulse">SIGNAL INCOMING</p>
-            <p className="font-mono text-sm text-muted text-center px-6">[ 3D city + character in Phase 5 ]</p>
-          </div>
-        </motion.div>
+        {/* Right side reserved for the character later */}
+        <div className="hidden md:block" />
       </div>
     </section>
   )
