@@ -1,44 +1,55 @@
 """
-Makes a web-sized hero image and a depth map using Depth Anything V2.
-Input:  art/city-original.png
-Output: public/hero/city.jpg and public/hero/city-depth.png
+Makes depth maps for scene images using Depth Anything V2.
+
+Usage:
+  .venv\\Scripts\\python scripts/make_depth.py "path\\to\\image1.png" "path\\to\\image2.png" ...
+
+For each image, saves a depth map in a "depth" folder next to the images folder:
+  framer-assets\\images\\01-rooftop.png  ->  framer-assets\\depth\\01-rooftop-depth.png
+Bright = close to the camera, dark = far away.
 """
+import sys
 from pathlib import Path
 
 import torch
 from PIL import Image
 from transformers import pipeline
 
-ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "art" / "city-original.png"
-OUT_DIR = ROOT / "public" / "hero"
-WIDTH = 2560  # width of the image used on the website
+DEPTH_WIDTH = 2048  # plenty for the effect, keeps files small
 
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+if len(sys.argv) < 2:
+    print("Give at least one image path. Example:")
+    print('  .venv\\Scripts\\python scripts/make_depth.py "F:\\Cyberpunk Portfolio\\framer-assets\\images\\01-rooftop.png"')
+    sys.exit(1)
 
-# 1. Web-sized copy of the image
-img = Image.open(SRC).convert("RGB")
-if img.width > WIDTH:
-    new_height = round(img.height * WIDTH / img.width)
-    img = img.resize((WIDTH, new_height), Image.LANCZOS)
-img.save(OUT_DIR / "city.jpg", quality=85, optimize=True, progressive=True)
-print(f"Saved city.jpg at {img.width}x{img.height}")
-
-# 2. Depth map
 device = 0 if torch.cuda.is_available() else -1
-print("Using GPU" if device == 0 else "Using CPU (slower, still fine for one image)")
-print("Loading Depth Anything V2 (the first run downloads the model, about 1.3 GB)...")
-
+print("Using GPU" if device == 0 else "Using CPU (slower, still fine)")
+print("Loading Depth Anything V2...")
 depth_pipe = pipeline(
     "depth-estimation",
     model="depth-anything/Depth-Anything-V2-Large-hf",
     device=device,
 )
-depth = depth_pipe(img)["depth"].convert("L")
 
-# Half resolution is plenty for the effect and keeps the file small
-half = (img.width // 2, img.height // 2)
-depth = depth.resize(half, Image.BICUBIC)
-depth.save(OUT_DIR / "city-depth.png")
-print(f"Saved city-depth.png at {half[0]}x{half[1]}")
+for arg in sys.argv[1:]:
+    src = Path(arg)
+    if not src.exists():
+        print(f"Skipping, file not found: {src}")
+        continue
+
+    img = Image.open(src).convert("RGB")
+    # The model works at its own resolution, so a smaller copy is faster and just as good
+    work = img.copy()
+    work.thumbnail((2048, 2048), Image.LANCZOS)
+
+    depth = depth_pipe(work)["depth"].convert("L")
+    height = round(img.height * DEPTH_WIDTH / img.width)
+    depth = depth.resize((DEPTH_WIDTH, height), Image.BICUBIC)
+
+    out_dir = src.parent.parent / "depth"
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / f"{src.stem}-depth.png"
+    depth.save(out)
+    print(f"Saved {out}")
+
 print("Done.")
